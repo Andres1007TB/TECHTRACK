@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Agendar Cita</h2>
+<div class="card mt-4">
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Tipo de Dispositivo</label>
+                    <input type="text" name="tipo_dispositivo" class="form-control" placeholder="Ej: Celular, Computadora" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Marca</label>
+                    <input type="text" name="marca" class="form-control" placeholder="Ej: iPhone, Samsung" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Modelo</label>
+                    <input type="text" name="modelo" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Fecha y Hora</label>
+                    <input type="datetime-local" name="fecha_hora" class="form-control" required>
+                </div>
+                <div class="col-md-12 mb-3">
+                    <label class="form-label">Detalle del arreglo</label>
+                    <textarea name="detalle" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Técnico a cargo</label>
+                    <select name="tecnico" class="form-select" required>
+                        <option value="">Seleccione un técnico...</option>
+                        {% for t in tecnicos %}
+                            <option value="{{ t.id }}">{{ t.user.username }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Agendar</button>
+            <a href="{% url 'cliente_dashboard' %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

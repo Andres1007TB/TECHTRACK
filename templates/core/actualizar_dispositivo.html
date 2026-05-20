@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Actualizar Estado: {{ dispositivo.tipo_dispositivo }} {{ dispositivo.marca }}</h2>
+<p class="text-muted">Cliente: {{ dispositivo.cliente.user.get_full_name|default:dispositivo.cliente.user.username }}</p>
+
+<div class="card mt-4">
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label class="form-label">Estado Actual</label>
+                <select name="estado" class="form-select" id="estadoSelect" required>
+                    <option value="En tienda" {% if dispositivo.estado == 'En tienda' %}selected{% endif %}>En tienda</option>
+                    <option value="En proceso" {% if dispositivo.estado == 'En proceso' %}selected{% endif %}>En proceso</option>
+                    <option value="Finalizado" {% if dispositivo.estado == 'Finalizado' %}selected{% endif %}>Finalizado</option>
+                </select>
+            </div>
+            
+            <div class="mb-3" id="tiempoEstimadoDiv" style="display: none;">
+                <label class="form-label">Tiempo Estimado de Entrega</label>
+                <input type="datetime-local" name="tiempo_estimado" class="form-control" value="{{ dispositivo.tiempo_estimado_entrega|date:'Y-m-d\TH:i' }}">
+                <small class="text-muted">Requerido si el estado es "En proceso".</small>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+            <a href="{% url 'tecnico_dashboard' %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const estadoSelect = document.getElementById('estadoSelect');
+        const tiempoEstimadoDiv = document.getElementById('tiempoEstimadoDiv');
+        
+        function toggleTiempoEstimado() {
+            if (estadoSelect.value === 'En proceso') {
+                tiempoEstimadoDiv.style.display = 'block';
+            } else {
+                tiempoEstimadoDiv.style.display = 'none';
+            }
+        }
+        
+        estadoSelect.addEventListener('change', toggleTiempoEstimado);
+        toggleTiempoEstimado(); // Initial check
+    });
+</script>
+{% endblock %}

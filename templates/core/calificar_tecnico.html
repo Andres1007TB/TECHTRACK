@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Calificar a {{ dispositivo.tecnico.user.username }}</h2>
+<p class="text-muted">Por el arreglo de: {{ dispositivo.tipo_dispositivo }} {{ dispositivo.marca }}</p>
+
+<div class="card mt-4">
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-4">
+                <label class="form-label fw-bold">Calificación (0 a 10)</label>
+                <input type="range" class="form-range" min="0" max="10" step="1" name="calificacion" id="calificacionRange" oninput="document.getElementById('calValue').innerText = this.value">
+                <div class="text-center h4 mt-2"><span id="calValue" class="badge bg-primary">5</span> / 10</div>
+                <div class="d-flex justify-content-between text-muted">
+                    <small>0 - Muy malo</small>
+                    <small>10 - Excelente</small>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Comentarios (Opcional)</label>
+                <textarea name="comentario" class="form-control" rows="4"></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-success">Enviar Calificación</button>
+            <a href="{% url 'cliente_dashboard' %}" class="btn btn-secondary">Volver</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
